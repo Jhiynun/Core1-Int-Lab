@@ -1,0 +1,22 @@
+body {
+  margin: 0;
+  padding: 20px;
+  height: 100vh;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+.tile {
+  background-color: black;
+  color: white;
+  border-radius: 20px;
+  font-size: 12vw;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
