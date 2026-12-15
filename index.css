@@ -136,10 +136,45 @@ h2 {
 }
 
 .content img {
-    width: 380px;
-    height: 290px;
-    object-fit: cover;
+    /* show the whole picture (no cropping), just keep it inside this size */
+    width: auto;
+    height: auto;
+    max-width: 420px;
+    /* never taller than the open divider:
+       screen height - closed dividers - padding - the next tab */
+    max-height: calc(100vh - 360px);
+    align-self: flex-start;
     border: 8px solid rgba(255, 255, 255, 0.6);
     /* line up the top of the photo with the top of the title (skips the PROJ. 00X label) */
     margin-top: 36px;
+}
+
+/* ---- scroll bar on the left ---- */
+
+.bar {
+    position: fixed;
+    top: 50%;
+    left: 30px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.line {
+    display: block;
+    width: 18px;
+    height: 3px;
+    background-color: rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: width 0.3s, background-color 0.3s;
+}
+
+.line:hover {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.line.active {
+    width: 40px;
+    background-color: #1f1d1d;
 }

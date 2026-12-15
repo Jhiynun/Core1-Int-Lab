@@ -1,23 +1,14 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
         <title>Project 6 - Clock</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <link rel="stylesheet" href="style.css">
     </head>
     <body>
 
-        <!-- little stars in the background -->
-        <span class="star s1">★</span>
-        <span class="star s2">★</span>
-        <span class="star s3">★</span>
-        <span class="star s4">★</span>
-        <span class="star s5">★</span>
-        <span class="star s6">★</span>
-        <span class="star s7">★</span>
-        <span class="star s8">★</span>
-
-        <div class="clock">
+        <div class="face">
             <!-- 13 letters instead of numbers: 생각이 많아지면 용기를 잃는 법 -->
             <span class="num n1">생</span>
             <span class="num n2">각</span>
@@ -41,6 +32,9 @@
             <div class="hand second"></div>
             <div class="pin">★</div>
         </div>
+
+        <!-- from the starter code: the time as text -->
+        <div id="clock"></div>
 
         <script src="script.js"></script>
     </body>

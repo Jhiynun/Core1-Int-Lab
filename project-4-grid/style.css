@@ -1,0 +1,295 @@
+/* Project 4: YouTube home page grid
+   only CSS grid + flexbox. no position / top / bottom / left / right */
+
+body {
+    margin: 0;
+    font-family: Roboto, Arial, sans-serif;
+    background-color: white;
+    color: #0f0f0f;
+
+    /* the whole page is one grid:
+       row 1 = header, row 2 = sidebar + main */
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: 56px 1fr;
+    grid-template-areas:
+        "header header"
+        "sidebar main";
+}
+
+p {
+    margin: 0;
+}
+
+/* ---------- HEADER ---------- */
+
+header {
+    grid-area: header;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+}
+
+.left,
+.center,
+.right {
+    display: flex;
+    align-items: center;
+}
+
+.left {
+    gap: 20px;
+    width: 200px;
+}
+
+.menu {
+    font-size: 20px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: -1px;
+}
+
+.play {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 28px;
+    height: 20px;
+    border-radius: 6px;
+    background-color: #ff0000;
+    color: white;
+    font-size: 10px;
+}
+
+.center {
+    flex: 0 1 640px;
+    gap: 0;
+}
+
+.search {
+    flex: 1;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    padding-left: 16px;
+    border: 1px solid #ccc;
+    border-radius: 40px 0 0 40px;
+    color: #888;
+}
+
+.search-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 64px;
+    height: 40px;
+    border: 1px solid #ccc;
+    border-left: none;
+    border-radius: 0 40px 40px 0;
+    background-color: #f8f8f8;
+}
+
+.mic {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    margin-left: 12px;
+    border-radius: 50%;
+    background-color: #f2f2f2;
+    font-size: 14px;
+}
+
+.right {
+    gap: 16px;
+}
+
+.circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #e5e5e5;
+}
+
+.profile {
+    width: 32px;
+    height: 32px;
+    background-color: #8BA2F0;
+}
+
+/* ---------- SIDEBAR ---------- */
+
+.sidebar {
+    grid-area: sidebar;
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.label {
+    padding: 6px 12px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+.item:first-child {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+.icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background-color: #d9d9d9;
+}
+
+/* ---------- MAIN ---------- */
+
+main {
+    grid-area: main;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 0 24px 40px;
+    min-width: 0;
+}
+
+/* category chips */
+.chips {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0;
+    overflow: hidden;
+}
+
+.chip {
+    flex-shrink: 0;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background-color: #f2f2f2;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.chip.selected {
+    background-color: #0f0f0f;
+    color: white;
+}
+
+/* video grid: 4 columns */
+.videos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px 16px;
+}
+
+.video {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.thumb {
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    background-color: #e5e5e5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #999;
+    font-size: 14px;
+}
+
+.info {
+    display: flex;
+    gap: 12px;
+}
+
+.avatar {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #d9d9d9;
+}
+
+.text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.title {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.meta {
+    font-size: 14px;
+    color: #606060;
+}
+
+/* shorts shelf: 5 tall boxes in a row */
+.shorts {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 0;
+    border-top: 4px solid #e5e5e5;
+    border-bottom: 4px solid #e5e5e5;
+}
+
+.shelf-title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.shorts-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+}
+
+.short {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.short-thumb {
+    aspect-ratio: 9 / 16;
+    border-radius: 12px;
+    background-color: #e5e5e5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #999;
+    font-size: 14px;
+}

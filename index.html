@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <title>Ryn Hong - Core 1 Interaction Lab</title>
-        <link rel="stylesheet" type="text/css" href="index.css?v=5">
+        <link rel="stylesheet" type="text/css" href="index.css?v=8">
     </head>
     <body>
 
@@ -33,7 +33,7 @@
                             <p class="text">An interactive map of a Zara store. Click a spot on the map to see photos of that area.</p>
                             <a href="project-1-map/map.html">OPEN →</a>
                         </div>
-                        <img src="project-1-map/map3.png" alt="Zara store map">
+                        <img src="project-1-map/thumb.png" alt="Zara store map">
                     </div>
                 </div>
             </section>
@@ -74,9 +74,11 @@
                     <div class="content">
                         <div>
                             <p class="fig">PROJ. 004</p>
-                            <h2>Grid</h2>
-                            <p class="text">Coming soon.</p>
+                            <h2>YouTube Grid</h2>
+                            <p class="text">A 1:1 recreation of the YouTube home page skeleton: header, sidebar, category chips, video grid and Shorts shelf. Built only with CSS grid and flexbox, no manual positioning.</p>
+                            <a href="project-4-grid/index.html">OPEN →</a>
                         </div>
+                        <img src="project-4-grid/thumb.png" alt="YouTube home page grid">
                     </div>
                 </div>
             </section>
@@ -91,6 +93,7 @@
                             <p class="text">My page for our class movie zine, Theatre 508: a movie info site for The Nightmare Before Christmas.</p>
                             <a href="https://dorrt651-maker.github.io/theatre508/movies/ryn/index.html" target="_blank">OPEN →</a>
                         </div>
+                        <img src="project-5-zine/thumb.png" alt="The Nightmare Before Christmas page">
                     </div>
                 </div>
             </section>
@@ -102,7 +105,7 @@
                         <div>
                             <p class="fig">PROJ. 006</p>
                             <h2>Clock</h2>
-                            <p class="text">A clock that mixes Korean and English. The numbers are the 13 letters of "생각이 많아지면 용기를 잃는 법", and the middle says it in English: "The more you think, the less you dare". The letters turn dark blue as the second hand passes, so the sentence gets written once a minute. At night it turns into a blue clock with yellow letters.</p>
+                            <p class="text">A clock that mixes Korean and English. The numbers are the 13 letters of "생각이 많아지면 용기를 잃는 법", and the middle says it in English: "The more you think, the less you dare". The letters fill in as the second hand passes, so the sentence gets written once a minute. Built on the class starter code: the time still shows as text, and the colors change in the morning, afternoon and night.</p>
                             <a href="project-6-clock/index.html">OPEN →</a>
                         </div>
                         <img src="project-6-clock/thumb.png" alt="Clock with Korean letters">
@@ -127,16 +130,64 @@
 
         </main>
 
+        <!-- the little lines on the left: one for each divider -->
+        <nav class="bar">
+            <span class="line" onclick="openNumber(0)"></span>
+            <span class="line" onclick="openNumber(1)"></span>
+            <span class="line" onclick="openNumber(2)"></span>
+            <span class="line" onclick="openNumber(3)"></span>
+            <span class="line" onclick="openNumber(4)"></span>
+            <span class="line" onclick="openNumber(5)"></span>
+            <span class="line" onclick="openNumber(6)"></span>
+            <span class="line" onclick="openNumber(7)"></span>
+        </nav>
+
         <script>
             var dividers = document.querySelectorAll('.divider');
+            var lines = document.querySelectorAll('.line');
+            var current = 0;      // which divider is open right now
+            var waiting = false;  // so one scroll only moves one divider
 
-            // close every divider, then open the one whose tab was clicked
-            function openDivider(tab) {
+            // open divider number n (0 = cover, 1 = PROJ. 001 ...)
+            function openNumber(n) {
+                if (n < 0 || n >= dividers.length) {
+                    return;
+                }
                 for (var i = 0; i < dividers.length; i++) {
                     dividers[i].classList.remove('open');
+                    lines[i].classList.remove('active');
                 }
-                tab.parentElement.classList.add('open');
+                dividers[n].classList.add('open');
+                lines[n].classList.add('active');
+                current = n;
             }
+
+            // clicking a tab
+            function openDivider(tab) {
+                for (var i = 0; i < dividers.length; i++) {
+                    if (dividers[i] === tab.parentElement) {
+                        openNumber(i);
+                    }
+                }
+            }
+
+            // scrolling: down = next project, up = the one before
+            window.addEventListener('wheel', function (event) {
+                if (waiting) {
+                    return;
+                }
+                if (event.deltaY > 0) {
+                    openNumber(current + 1);
+                } else {
+                    openNumber(current - 1);
+                }
+                waiting = true;
+                setTimeout(function () {
+                    waiting = false;
+                }, 700);
+            });
+
+            openNumber(0);
         </script>
 
     </body>
