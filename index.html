@@ -1,81 +1,140 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Core 1 Int Lab — Ryn Hong</title>
-    <link rel="stylesheet" href="index.css">
-</head>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Ryn Hong - Core 1 Interaction Lab</title>
+        <link rel="stylesheet" type="text/css" href="index.css">
+    </head>
+    <body>
 
-<body>
+        <main class="stack">
 
-    <header>
-        <p class="eyebrow">Core 1 · Interaction Lab</p>
-        <h1>Ryn Hong</h1>
-        <p class="intro">A collection of the projects I've made for Core 1 Int Lab this semester.</p>
-    </header>
+            <!-- COVER -->
+            <section class="divider black open">
+                <div class="tab" onclick="openDivider(this)">RYN HONG</div>
+                <div class="body">
+                    <div class="content">
+                        <div>
+                            <p class="fig">CORE 1 / FALL 2026</p>
+                            <h1>Interaction<br>Lab</h1>
+                        </div>
+                        <p class="text">Everything I made for Core 1 Interaction Lab this semester. Click a tab to open a project.</p>
+                    </div>
+                </div>
+            </section>
 
-    <main class="projects">
-        <a class="card" href="project-1-map/map.html">
-            <div class="thumb">
-                <img src="project-1-map/map3.png" alt="Hand-drawn map of the Zara store">
-            </div>
-            <div class="info">
-                <span class="number">Project 01</span>
-                <h2>Zara Store Map</h2>
-                <p>An interactive map of a Zara store. Click a spot on the map to see photos of that area.</p>
-            </div>
-        </a>
+            <section class="divider blue">
+                <div class="tab" onclick="openDivider(this)">FIG. 001</div>
+                <div class="body">
+                    <div class="content">
+                        <div>
+                            <p class="fig">FIG. 001</p>
+                            <h2>Zara Store Map</h2>
+                            <p class="text">An interactive map of a Zara store. Click a spot on the map to see photos of that area.</p>
+                            <a href="project-1-map/map.html">OPEN →</a>
+                        </div>
+                        <img src="project-1-map/map3.png" alt="Zara store map">
+                    </div>
+                </div>
+            </section>
 
-        <a class="card" href="project-2-recipe/ryn_hong_recipe.html">
-            <div class="thumb">
-                <img src="project-2-recipe/IMG_4213.jpeg" alt="PB&amp;J sandwich cut in half on a plate" loading="lazy">
-            </div>
-            <div class="info">
-                <span class="number">Project 02</span>
-                <h2>How To Make A PB&amp;J</h2>
-                <p>A retro-style recipe page, with photos of my friends following the instructions.</p>
-            </div>
-        </a>
+            <section class="divider coral">
+                <div class="tab" onclick="openDivider(this)">FIG. 002</div>
+                <div class="body">
+                    <div class="content">
+                        <div>
+                            <p class="fig">FIG. 002</p>
+                            <h2>How To Make A PB&amp;J</h2>
+                            <p class="text">A retro-style recipe page, with photos of my friends following the instructions.</p>
+                            <a href="project-2-recipe/ryn_hong_recipe.html">OPEN →</a>
+                        </div>
+                        <img src="project-2-recipe/IMG_4213.jpeg" alt="PB&amp;J sandwich">
+                    </div>
+                </div>
+            </section>
 
-        <a class="card" href="project-3-museum/museum.html">
-            <div class="thumb museum-thumb">
-                <iframe src="project-3-museum/museum.html" title="Museum painting preview" tabindex="-1" loading="lazy"></iframe>
-            </div>
-            <div class="info">
-                <span class="number">Project 03</span>
-                <h2>Museum Painting</h2>
-                <p>A recreation of "Lion felling a bull" from The Met, drawn entirely with HTML and CSS shapes.</p>
-            </div>
-        </a>
+            <section class="divider cream">
+                <div class="tab" onclick="openDivider(this)">FIG. 003</div>
+                <div class="body">
+                    <div class="content">
+                        <div>
+                            <p class="fig">FIG. 003</p>
+                            <h2>Museum Painting</h2>
+                            <p class="text">"Lion felling a bull" from The Met, drawn only with HTML and CSS shapes.</p>
+                            <a href="project-3-museum/museum.html">OPEN →</a>
+                        </div>
+                        <img src="project-3-museum/thumb.png" alt="Museum painting in CSS">
+                    </div>
+                </div>
+            </section>
 
-        <a class="card" href="inclass-activity-calendar/calendar.html">
-            <div class="thumb">
-                <img src="inclass-activity-calendar/calendar.png" alt="Calendar for October 2026" loading="lazy">
-            </div>
-            <div class="info">
-                <span class="number">In-Class Activity</span>
-                <h2>Calendar</h2>
-                <p>A simple calendar for October 2026, created with HTML and CSS.</p>
-            </div>
-        </a>
+            <section class="divider tan">
+                <div class="tab" onclick="openDivider(this)">FIG. 004</div>
+                <div class="body">
+                    <div class="content">
+                        <div>
+                            <p class="fig">FIG. 004</p>
+                            <h2>Grid</h2>
+                            <p class="text">Coming soon.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-        <a class="card" href="project-7-instrument/index.html">
-            <div class="thumb museum-thumb">
-                <iframe src="project-7-instrument/index.html" title="Instrument preview" tabindex="-1" loading="lazy"></iframe>
-            </div>
-            <div class="info">
-                <span class="number">Project 07</span>
-                <h2>An Instrument</h2>
-                <p>Click the letters or press A S D F G H J K on the keyboard to play notes.</p>
-            </div>
-        </a>
+            <section class="divider gray">
+                <div class="tab" onclick="openDivider(this)">FIG. 005</div>
+                <div class="body">
+                    <div class="content">
+                        <div>
+                            <p class="fig">FIG. 005</p>
+                            <h2>Collective Web Zine</h2>
+                            <p class="text">Coming soon.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-    </main>
+            <section class="divider mustard">
+                <div class="tab" onclick="openDivider(this)">FIG. 006</div>
+                <div class="body">
+                    <div class="content">
+                        <div>
+                            <p class="fig">FIG. 006</p>
+                            <h2>Clock</h2>
+                            <p class="text">Coming soon.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-    <footer>
-        <p>Ryn Hong · Core 1 Int Lab · 2026</p>
-    </footer>
+            <section class="divider pink">
+                <div class="tab" onclick="openDivider(this)">FIG. 007</div>
+                <div class="body">
+                    <div class="content">
+                        <div>
+                            <p class="fig">FIG. 007</p>
+                            <h2>An Instrument</h2>
+                            <p class="text">Click the letters or press A S D F G H J K to play notes.</p>
+                            <a href="project-7-instrument/index.html">OPEN →</a>
+                        </div>
+                        <img src="project-7-instrument/thumb.png" alt="Keyboard instrument">
+                    </div>
+                </div>
+            </section>
 
-</body>
+        </main>
+
+        <script>
+            var dividers = document.querySelectorAll('.divider');
+
+            // close every divider, then open the one whose tab was clicked
+            function openDivider(tab) {
+                for (var i = 0; i < dividers.length; i++) {
+                    dividers[i].classList.remove('open');
+                }
+                tab.parentElement.classList.add('open');
+            }
+        </script>
+
+    </body>
 </html>
