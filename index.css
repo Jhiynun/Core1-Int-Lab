@@ -1,6 +1,6 @@
 body {
     margin: 0;
-    padding: 80px 40px;
+    padding: 60px 40px 0;
     background-color: #e3e3e0;
     font-family: "Avenir Next Condensed", "Arial Narrow", "Liberation Sans Narrow", sans-serif;
 }
@@ -56,7 +56,8 @@ p {
 }
 
 .divider.open .body {
-    height: 380px;
+    /* fill the rest of the screen: 100vh - top space (60px) - the closed dividers (134px) */
+    height: max(380px, calc(100vh - 194px));
 }
 
 /* every tab sits a little more to the right */
@@ -139,4 +140,6 @@ h2 {
     height: 290px;
     object-fit: cover;
     border: 8px solid rgba(255, 255, 255, 0.6);
+    /* line up the top of the photo with the top of the title (skips the PROJ. 00X label) */
+    margin-top: 36px;
 }
